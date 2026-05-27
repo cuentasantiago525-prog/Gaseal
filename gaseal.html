@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GASEAL – Sé fuerte cada día</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── VARIABLES ─────────────────────────────────────────── */
+    :root {
+      --black:   #0a0a0a;
+      --charcoal:#151515;
+      --mid:     #1e1e1e;
+      --orange:  #ff5c1a;
+      --yellow:  #ffd84d;
+      --white:   #f2f0ec;
+      --muted:   #888;
+      --border:  rgba(255,255,255,0.07);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      display: flex; align-items:center; justify-content:space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 1.8rem; letter-spacing: .12em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display:flex; gap:2.2rem; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--muted); font-size:.85rem;
+      letter-spacing:.06em; text-transform:uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange); color: var(--white);
+      padding: .55rem 1.4rem; border-radius: 2px;
+      text-decoration: none; font-size:.82rem; font-weight:500;
+      letter-spacing:.06em; text-transform:uppercase;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background:#ff7a42; transform: translateY(-1px); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 5vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* diagonal stripe background */
+    #hero::before {
+      content:'';
+      position:absolute; top:0; right:-5%; width:55%; height:100%;
+      background: var(--charcoal);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index:0;
+    }
+    /* animated noise grain */
+    #hero::after {
+      content:'';
+      position:absolute; inset:0; z-index:1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none; opacity:.6;
+    }
+    .hero-text { position:relative; z-index:2; }
+    .hero-eyebrow {
+      display:inline-block;
+      background: var(--orange); color:var(--white);
+      font-size:.72rem; font-weight:500; letter-spacing:.15em;
+      text-transform:uppercase; padding:.3rem .9rem; margin-bottom:1.4rem;
+      clip-path: polygon(0 0,100% 0,96% 100%,0 100%);
+    }
+    .hero-title {
+      font-family:'Barlow Condensed', sans-serif;
+      font-weight:900; font-size: clamp(4rem,8vw,8rem);
+      line-height:.93; letter-spacing:-.01em;
+      text-transform:uppercase;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-title em { font-style:normal; color: var(--orange); }
+    .hero-sub {
+      margin-top:1.6rem; font-size:1.05rem; color:var(--muted);
+      max-width:420px; line-height:1.7;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-actions {
+      margin-top:2.4rem; display:flex; gap:1rem; flex-wrap:wrap;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .btn-primary {
+      background:var(--orange); color:var(--white);
+      padding:.85rem 2.2rem; font-size:.9rem; font-weight:500;
+      letter-spacing:.06em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px;
+      transition: background .2s, transform .15s;
+      display:inline-block;
+    }
+    .btn-primary:hover { background:#ff7a42; transform:translateY(-2px); }
+    .btn-ghost {
+      border:1px solid rgba(255,255,255,0.2); color:var(--white);
+      padding:.85rem 2.2rem; font-size:.9rem; font-weight:400;
+      letter-spacing:.06em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px;
+      transition: border-color .2s, transform .15s;
+      display:inline-block;
+    }
+    .btn-ghost:hover { border-color:rgba(255,255,255,.5); transform:translateY(-2px); }
+
+    .hero-visual {
+      position:relative; z-index:2;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:1.5rem;
+    }
+    .hero-stats {
+      display:grid; grid-template-columns:1fr 1fr; gap:1px;
+      background:var(--border); border:1px solid var(--border);
+      width:100%; max-width:420px;
+    }
+    .stat-cell {
+      background:var(--charcoal); padding:1.8rem 1.5rem;
+      display:flex; flex-direction:column; gap:.4rem;
+    }
+    .stat-number {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:3rem; color:var(--orange);
+      line-height:1;
+    }
+    .stat-label { font-size:.78rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+
+    .hero-tag {
+      align-self:flex-start;
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:1.1rem; font-weight:700; letter-spacing:.08em;
+      color:var(--yellow); text-transform:uppercase;
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────────── */
+    .marquee-wrap {
+      background: var(--orange); overflow:hidden; padding:.7rem 0;
+      white-space:nowrap;
+    }
+    .marquee-track {
+      display:inline-block;
+      animation: marquee 18s linear infinite;
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:1.1rem; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--white);
+    }
+    .marquee-track span { margin-right:3rem; }
+    .marquee-track span::before { content:'✦'; margin-right:3rem; opacity:.6; }
+
+    /* ─── SECTION BASE ───────────────────────────────────────── */
+    section { padding: 100px 5vw; }
+    .section-label {
+      font-size:.72rem; font-weight:500; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--orange);
+      margin-bottom:1rem;
+    }
+    .section-title {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size: clamp(2.4rem,5vw,4rem);
+      text-transform:uppercase; line-height:.95; margin-bottom:1.4rem;
+    }
+    .section-sub { color:var(--muted); max-width:520px; line-height:1.7; }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    #about {
+      background: var(--charcoal);
+      display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:center;
+    }
+    .about-quote {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:clamp(1.6rem,3vw,2.6rem);
+      line-height:1.25; color:var(--white); border-left:4px solid var(--orange);
+      padding-left:1.5rem;
+    }
+    .about-quote em { font-style:normal; color:var(--orange); }
+    .about-bullets { margin-top:2rem; display:flex; flex-direction:column; gap:1rem; }
+    .about-bullet {
+      display:flex; gap:1rem; align-items:flex-start;
+    }
+    .bullet-icon {
+      width:28px; height:28px; background:var(--orange);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0; clip-path: polygon(0 0,90% 0,100% 50%,90% 100%,0 100%);
+    }
+    .bullet-text { font-size:.9rem; color:var(--muted); line-height:1.5; }
+    .bullet-text strong { color:var(--white); display:block; margin-bottom:.2rem; }
+
+    /* ─── SESSIONS ───────────────────────────────────────────── */
+    #sessions { background: var(--black); }
+    .sessions-header { margin-bottom:3.5rem; }
+    .sessions-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+      background:var(--border);
+    }
+    .session-card {
+      background:var(--charcoal); padding:2.5rem 2rem;
+      position:relative; overflow:hidden;
+      transition: background .2s;
+    }
+    .session-card:hover { background: var(--mid); }
+    .session-card::after {
+      content:''; position:absolute; bottom:0; left:0; right:0;
+      height:3px; background:var(--orange);
+      transform: scaleX(0); transform-origin:left;
+      transition: transform .3s ease;
+    }
+    .session-card:hover::after { transform: scaleX(1); }
+    .session-num {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:4rem; color:var(--border);
+      position:absolute; top:1rem; right:1.5rem;
+      pointer-events:none;
+    }
+    .session-level {
+      display:inline-block; padding:.25rem .8rem;
+      font-size:.7rem; font-weight:500; letter-spacing:.12em;
+      text-transform:uppercase; margin-bottom:1rem;
+      border:1px solid;
+    }
+    .session-level.beginner { color:#4cdfb4; border-color:#4cdfb4; }
+    .session-level.intermediate { color:var(--yellow); border-color:var(--yellow); }
+    .session-level.advanced { color:var(--orange); border-color:var(--orange); }
+    .session-name {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:1.6rem; text-transform:uppercase;
+      margin-bottom:.8rem; color:var(--white);
+    }
+    .session-duration {
+      font-size:.78rem; color:var(--muted); letter-spacing:.06em;
+      margin-bottom:1.2rem;
+    }
+    .session-list { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .session-list li {
+      font-size:.85rem; color:var(--muted); padding-left:1.2rem;
+      position:relative;
+    }
+    .session-list li::before {
+      content:'—'; position:absolute; left:0; color:var(--orange);
+    }
+
+    /* ─── BENEFITS ───────────────────────────────────────────── */
+    #benefits {
+      background: var(--charcoal);
+      display:grid; grid-template-columns:1fr 1.4fr; gap:5vw; align-items:center;
+    }
+    .benefits-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:1px;
+      background:var(--border);
+    }
+    .benefit-cell {
+      background:var(--mid); padding:2rem 1.6rem;
+      border-bottom:1px solid var(--border);
+    }
+    .benefit-icon { font-size:1.6rem; margin-bottom:.8rem; }
+    .benefit-title { font-size:.9rem; font-weight:500; margin-bottom:.4rem; color:var(--white); }
+    .benefit-desc { font-size:.8rem; color:var(--muted); line-height:1.5; }
+
+    /* ─── PRICING ────────────────────────────────────────────── */
+    #pricing { background:var(--black); }
+    .pricing-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+      margin-top:3.5rem;
+    }
+    .price-card {
+      background:var(--charcoal); border:1px solid var(--border);
+      padding:2.5rem 2rem; position:relative; overflow:hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .price-card:hover { transform:translateY(-4px); border-color:rgba(255,255,255,.15); }
+    .price-card.featured {
+      background: linear-gradient(145deg,#ff5c1a,#d44000);
+      border-color:transparent;
+    }
+    .price-badge {
+      position:absolute; top:1.2rem; right:1.2rem;
+      background:var(--yellow); color:var(--black);
+      font-size:.65rem; font-weight:700; letter-spacing:.1em;
+      text-transform:uppercase; padding:.25rem .7rem;
+    }
+    .price-name {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:1.1rem; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--muted); margin-bottom:1rem;
+    }
+    .price-card.featured .price-name { color:rgba(255,255,255,.7); }
+    .price-amount {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:3.5rem; line-height:1; color:var(--white);
+    }
+    .price-amount sup { font-size:1.4rem; vertical-align:top; margin-top:.5rem; }
+    .price-period { font-size:.75rem; color:var(--muted); margin-bottom:1.8rem; }
+    .price-card.featured .price-period { color:rgba(255,255,255,.65); }
+    .price-features { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-bottom:2rem; }
+    .price-features li { font-size:.85rem; color:var(--muted); display:flex; gap:.6rem; }
+    .price-card.featured .price-features li { color:rgba(255,255,255,.8); }
+    .price-features li::before { content:'✓'; color:var(--orange); font-weight:700; }
+    .price-card.featured .price-features li::before { color:var(--yellow); }
+    .price-btn {
+      display:block; text-align:center;
+      border:1px solid rgba(255,255,255,.2); color:var(--white);
+      padding:.7rem; font-size:.82rem; font-weight:500;
+      letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
+      transition: background .2s;
+    }
+    .price-btn:hover { background:rgba(255,255,255,.08); }
+    .price-card.featured .price-btn {
+      background:rgba(0,0,0,.2); border-color:rgba(0,0,0,.3);
+    }
+    .price-card.featured .price-btn:hover { background:rgba(0,0,0,.35); }
+
+    /* ─── TEAM ───────────────────────────────────────────────── */
+    #team { background:var(--charcoal); }
+    .team-grid {
+      display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+      background:var(--border); margin-top:3.5rem;
+    }
+    .team-card {
+      background:var(--mid); padding:2rem 1.5rem;
+      text-align:center; transition: background .2s;
+    }
+    .team-card:hover { background:#222; }
+    .team-avatar {
+      width:70px; height:70px; border-radius:50%;
+      background: linear-gradient(135deg,var(--orange),#d44000);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:1.5rem; color:var(--white);
+      margin: 0 auto 1rem;
+    }
+    .team-name {
+      font-size:.82rem; font-weight:500; color:var(--white);
+      margin-bottom:.3rem; line-height:1.3;
+    }
+    .team-role {
+      font-size:.7rem; color:var(--orange); letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    /* ─── VALUES ─────────────────────────────────────────────── */
+    #values {
+      background:var(--black);
+      display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:start;
+    }
+    .values-list { display:flex; flex-direction:column; gap:0; }
+    .value-item {
+      display:flex; gap:1.5rem; align-items:flex-start;
+      padding:1.5rem 0; border-bottom:1px solid var(--border);
+    }
+    .value-item:first-child { border-top:1px solid var(--border); }
+    .value-num {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:2rem; color:var(--orange);
+      min-width:40px; line-height:1;
+    }
+    .value-name { font-weight:500; color:var(--white); margin-bottom:.3rem; }
+    .value-desc { font-size:.85rem; color:var(--muted); line-height:1.55; }
+
+    /* ─── CTA BANNER ─────────────────────────────────────────── */
+    #cta {
+      background: var(--orange);
+      padding: 80px 5vw;
+      display:flex; flex-direction:column; align-items:center;
+      text-align:center; gap:2rem;
+      clip-path: polygon(0 5%,100% 0,100% 95%,0 100%);
+      margin: -3px 0;
+    }
+    #cta .big-text {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:clamp(2.5rem,6vw,5.5rem);
+      text-transform:uppercase; line-height:.9; color:var(--white);
+    }
+    #cta .big-text span { color:var(--black); }
+    #cta .cta-sub { color:rgba(255,255,255,.75); max-width:440px; line-height:1.6; }
+    .btn-dark {
+      background:var(--black); color:var(--white);
+      padding:1rem 2.8rem; font-size:.9rem; font-weight:500;
+      letter-spacing:.07em; text-transform:uppercase; text-decoration:none;
+      border-radius:2px; transition: background .2s, transform .15s;
+      display:inline-block;
+    }
+    .btn-dark:hover { background:#1a1a1a; transform:translateY(-2px); }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    #contact {
+      background:var(--charcoal);
+      display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:start;
+    }
+    .contact-info { display:flex; flex-direction:column; gap:2rem; padding-top:3rem; }
+    .contact-item { display:flex; gap:1rem; align-items:flex-start; }
+    .contact-icon {
+      width:42px; height:42px; background:var(--orange);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; flex-shrink:0;
+    }
+    .contact-detail-label {
+      font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:.2rem;
+    }
+    .contact-detail-value { font-size:.9rem; color:var(--white); }
+    .social-links { display:flex; gap:1rem; margin-top:.5rem; }
+    .social-link {
+      width:38px; height:38px; border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--muted); text-decoration:none; font-size:.85rem;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-link:hover {
+      border-color:var(--orange); color:var(--orange); background:rgba(255,92,26,.08);
+    }
+    .contact-form { padding-top:3rem; }
+    .form-group { margin-bottom:1.2rem; }
+    .form-label {
+      display:block; font-size:.72rem; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--muted); margin-bottom:.5rem;
+    }
+    .form-input, .form-textarea {
+      width:100%; background:var(--mid); border:1px solid var(--border);
+      color:var(--white); padding:.85rem 1rem; font-size:.9rem;
+      font-family:'DM Sans',sans-serif;
+      outline:none; transition:border-color .2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--orange); }
+    .form-textarea { resize:vertical; min-height:110px; }
+    .form-submit {
+      background:var(--orange); color:var(--white); border:none;
+      padding:.9rem 2.2rem; font-size:.88rem; font-weight:500;
+      letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+      transition: background .2s, transform .15s;
+    }
+    .form-submit:hover { background:#ff7a42; transform:translateY(-2px); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background:var(--black); border-top:1px solid var(--border);
+      padding:2.5rem 5vw;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:1rem;
+    }
+    .footer-logo {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:1.5rem; letter-spacing:.1em; color:var(--white);
+    }
+    .footer-logo span { color:var(--orange); }
+    .footer-slogan { font-size:.78rem; color:var(--muted); letter-spacing:.06em; }
+    .footer-copy { font-size:.72rem; color:var(--muted); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform:translateX(0); }
+      to   { transform:translateX(-50%); }
+    }
+    .reveal {
+      opacity:0; transform:translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width:900px) {
+      #hero, #about, #benefits, #values, #contact {
+        grid-template-columns:1fr; gap:3rem;
+      }
+      #hero::before { display:none; }
+      .sessions-grid, .pricing-grid { grid-template-columns:1fr; }
+      .team-grid { grid-template-columns:repeat(2,1fr); }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GAS<span>E</span>AL</a>
+  <ul class="nav-links">
+    <li><a href="#sessions">Sesiones</a></li>
+    <li><a href="#benefits">Beneficios</a></li>
+    <li><a href="#pricing">Precios</a></li>
+    <li><a href="#team">Equipo</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Inscríbete</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Entrenamiento Personal · Oaxaca, Méx.</div>
+    <h1 class="hero-title">
+      Sé<br/><em>fuerte</em><br/>cada día
+    </h1>
+    <p class="hero-sub">
+      Calistenia y acondicionamiento físico al aire libre. Sin gimnasio costoso, sin máquinas. Solo tú, tu cuerpo y nuestra guía profesional.
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Empieza Ahora</a>
+      <a href="#sessions" class="btn-ghost">Ver Sesiones</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-tag">↘ Resultados reales desde la semana 1</div>
+    <div class="hero-stats">
+      <div class="stat-cell">
+        <span class="stat-number">103</span>
+        <span class="stat-label">Encuestados interesados</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-number">5</span>
+        <span class="stat-label">Entrenadores certificados</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Niveles de entrenamiento</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-number">$280</span>
+        <span class="stat-label">Precio mensual promedio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Fuerza</span><span>Resistencia</span><span>Calistenia</span><span>Bienestar</span><span>Disciplina</span><span>Superación</span><span>Al aire libre</span><span>Oaxaca</span>
+    <span>Fuerza</span><span>Resistencia</span><span>Calistenia</span><span>Bienestar</span><span>Disciplina</span><span>Superación</span><span>Al aire libre</span><span>Oaxaca</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div>
+    <p class="section-label">Nuestra misión</p>
+    <blockquote class="about-quote">
+      "Brindar entrenamiento accesible, progresivo y <em>adaptado</em> a cada persona."
+    </blockquote>
+    <div class="about-bullets">
+      <div class="about-bullet">
+        <div class="bullet-icon">🏋</div>
+        <div class="bullet-text">
+          <strong>Sin equipo caro</strong>
+          Usamos tu propio peso corporal. Barras, paralelas y espacios abiertos son todo lo que necesitas.
+        </div>
+      </div>
+      <div class="about-bullet">
+        <div class="bullet-icon">🎯</div>
+        <div class="bullet-text">
+          <strong>Atención personalizada</strong>
+          Grupos reducidos que garantizan corrección de técnica y progreso seguro.
+        </div>
+      </div>
+      <div class="about-bullet">
+        <div class="bullet-icon">🌿</div>
+        <div class="bullet-text">
+          <strong>Al aire libre</strong>
+          Entrenamiento en espacios abiertos de Oaxaca. Ventilación natural, ambiente motivador.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="section-label">Visión</p>
+    <h2 class="section-title">La microempresa de entrenamiento más accesible de Oaxaca</h2>
+    <p class="section-sub">
+      GASEAL nació del COBAO Plantel 04 El Tule con una idea simple: la salud no debe costar una fortuna. Ofrecemos clases presenciales y en línea para todos los niveles, desde principiantes hasta atletas avanzados.
+    </p>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="sessions-header reveal">
+    <p class="section-label">Nuestras sesiones</p>
+    <h2 class="section-title">3 Niveles.<br/>Un objetivo.</h2>
+    <p class="section-sub">Cada sesión está diseñada con progresión inteligente. Empieza donde estás y avanza a tu ritmo.</p>
+  </div>
+  <div class="sessions-grid reveal">
+    <div class="session-card">
+      <div class="session-num">01</div>
+      <span class="session-level beginner">Principiante</span>
+      <h3 class="session-name">Calistenia Básica</h3>
+      <p class="session-duration">Duración flexible · 4–5 días/semana</p>
+      <ul class="session-list">
+        <li>Calentamiento progresivo</li>
+        <li>Flexiones clásicas e inclinadas</li>
+        <li>Dominadas asistidas</li>
+        <li>Sentadillas y zancadas</li>
+        <li>Plancha y hollow body hold</li>
+        <li>Series adaptadas a tu condición</li>
+      </ul>
+    </div>
+    <div class="session-card">
+      <div class="session-num">02</div>
+      <span class="session-level intermediate">Intermedio</span>
+      <h3 class="session-name">Calistenia Media</h3>
+      <p class="session-duration">30 min a 1 hora · 4–5 días/semana</p>
+      <ul class="session-list">
+        <li>Cardio 10–15 min</li>
+        <li>Dominadas estrictas (3×6–10)</li>
+        <li>Flexiones clásicas (3×8–12)</li>
+        <li>Sentadillas búlgaras</li>
+        <li>Leg raises en barra</li>
+        <li>Hollow body al fallo técnico</li>
+      </ul>
+    </div>
+    <div class="session-card">
+      <div class="session-num">03</div>
+      <span class="session-level advanced">Avanzado</span>
+      <h3 class="session-name">Fuerza + Estática</h3>
+      <p class="session-duration">1 h a 1.5 h · circuito de 3 partes</p>
+      <ul class="session-list">
+        <li>Dominadas lastradas (4×12–16)</li>
+        <li>Muscle-ups (4×7)</li>
+        <li>HSPU libres (4×10)</li>
+        <li>Dragon flag y front lever</li>
+        <li>Planche en paralelas</li>
+        <li>Rutina funcional explosiva</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" class="reveal">
+  <div>
+    <p class="section-label">¿Por qué GASEAL?</p>
+    <h2 class="section-title">Beneficios reales, precio justo</h2>
+    <p class="section-sub">
+      La calistenia es la disciplina más sustentable del fitness. Sin electricidad, sin máquinas, sin suplementos. Solo movimiento humano puro y resultados comprobados.
+    </p>
+    <div style="margin-top:2rem">
+      <a href="#contact" class="btn-primary">Pide tu clase de prueba</a>
+    </div>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-cell">
+      <div class="benefit-icon">💪</div>
+      <div class="benefit-title">Fuerza funcional</div>
+      <div class="benefit-desc">Desarrolla músculo y resistencia real usando únicamente tu peso corporal.</div>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-icon">🧠</div>
+      <div class="benefit-title">Bienestar mental</div>
+      <div class="benefit-desc">Reduce el estrés y la ansiedad. El ejercicio libera endorfinas que mejoran tu estado de ánimo.</div>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-icon">💰</div>
+      <div class="benefit-title">Precio accesible</div>
+      <div class="benefit-desc">Desde $250 MXN/mes. Sin membresías caras ni equipos especializados.</div>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-icon">🌱</div>
+      <div class="benefit-title">Sustentable</div>
+      <div class="benefit-desc">Mínima huella de carbono. Sin desplazamientos diarios, sin consumo energético elevado.</div>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-icon">📈</div>
+      <div class="benefit-title">Progresión segura</div>
+      <div class="benefit-desc">Técnica correcta siempre primero. Instructores que supervisan cada movimiento.</div>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-icon">🤝</div>
+      <div class="benefit-title">Comunidad</div>
+      <div class="benefit-desc">Entrena con personas que comparten tus objetivos. Motivación constante.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <p class="section-label">Planes</p>
+    <h2 class="section-title">Elige tu plan</h2>
+    <p class="section-sub">Sin contratos forzosos. Paga mensual y cancela cuando quieras. Clase de prueba gratuita.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <p class="price-name">Básico</p>
+      <div class="price-amount"><sup>$</sup>250</div>
+      <p class="price-period">por mes · nivel principiante</p>
+      <ul class="price-features">
+        <li>Sesión de calistenia básica</li>
+        <li>4–5 días por semana</li>
+        <li>Grupos reducidos</li>
+        <li>Evaluación física inicial</li>
+        <li>Acceso a comunidad WhatsApp</li>
+      </ul>
+      <a href="#contact" class="price-btn">Comenzar</a>
+    </div>
+    <div class="price-card featured">
+      <span class="price-badge">Popular</span>
+      <p class="price-name">Completo</p>
+      <div class="price-amount"><sup>$</sup>280</div>
+      <p class="price-period">por mes · todos los niveles</p>
+      <ul class="price-features">
+        <li>Acceso a los 3 niveles</li>
+        <li>Seguimiento semanal de progreso</li>
+        <li>Plan de entrenamiento personalizado</li>
+        <li>Corrección de técnica continua</li>
+        <li>Modalidad presencial y en línea</li>
+      </ul>
+      <a href="#contact" class="price-btn">Inscribirme</a>
+    </div>
+    <div class="price-card">
+      <p class="price-name">Trimestral</p>
+      <div class="price-amount"><sup>$</sup>240</div>
+      <p class="price-period">por mes · pago de 3 meses</p>
+      <ul class="price-features">
+        <li>Todo lo del plan Completo</li>
+        <li>Descuento por pago anticipado</li>
+        <li>Reto mensual con premios</li>
+        <li>Prioridad en horarios</li>
+        <li>Acceso a sesiones especiales</li>
+      </ul>
+      <a href="#contact" class="price-btn">Ahorrar más</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="reveal">
+  <p class="section-label">El equipo</p>
+  <h2 class="section-title">Conoce a GASEAL</h2>
+  <p class="section-sub">Cinco estudiantes del COBAO 04 El Tule que convirtieron su pasión por la calistenia en un negocio real.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">GA</div>
+      <div class="team-name">Genaro A.<br/>Cruz Martínez</div>
+      <div class="team-role">Director General</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">LE</div>
+      <div class="team-name">Luis Eduardo<br/>Gutiérrez C.</div>
+      <div class="team-role">Marketing & Ventas</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AS</div>
+      <div class="team-name">Alejandro<br/>Sánchez S.</div>
+      <div class="team-role">Administración</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">SP</div>
+      <div class="team-name">Santiago<br/>Pacheco de Jesús</div>
+      <div class="team-role">Entrenador Principal</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">JA</div>
+      <div class="team-name">José Antonio<br/>Gómez Romero</div>
+      <div class="team-role">Entrenador</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values" class="reveal">
+  <div>
+    <p class="section-label">Nuestros valores</p>
+    <h2 class="section-title">Lo que nos mueve</h2>
+    <p class="section-sub">
+      Más que un negocio, GASEAL es un compromiso con la comunidad de Oaxaca. Cada sesión refleja los principios que nos definen.
+    </p>
+  </div>
+  <div class="values-list">
+    <div class="value-item">
+      <span class="value-num">01</span>
+      <div>
+        <div class="value-name">Disciplina</div>
+        <div class="value-desc">Constancia en el proceso de entrenamiento, sesión tras sesión.</div>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-num">02</span>
+      <div>
+        <div class="value-name">Compromiso</div>
+        <div class="value-desc">Responsabilidad total con los clientes y sus resultados físicos.</div>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-num">03</span>
+      <div>
+        <div class="value-name">Honestidad</div>
+        <div class="value-desc">No prometemos resultados irreales. El progreso es gradual y sostenible.</div>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-num">04</span>
+      <div>
+        <div class="value-name">Superación</div>
+        <div class="value-desc">Búsqueda continua de mejora, tanto física como personal.</div>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-num">05</span>
+      <div>
+        <div class="value-name">Respeto</div>
+        <div class="value-desc">Trato digno a cada cliente, sin importar su nivel o condición física.</div>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-num">06</span>
+      <div>
+        <div class="value-name">Motivación</div>
+        <div class="value-desc">Impulsamos a nuestros clientes a mantenerse activos y no rendirse.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div id="cta">
+  <p class="big-text">Entrena tu cuerpo,<br/><span>transforma</span> tu vida.</p>
+  <p class="cta-sub">Clase de prueba gratuita. Sin compromiso. Ven a conocer a nuestro equipo y experimenta la calistenia al aire libre en Oaxaca.</p>
+  <a href="#contact" class="btn-dark">Quiero mi clase gratis</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div>
+    <p class="section-label">Contáctanos</p>
+    <h2 class="section-title">¿Listo para empezar?</h2>
+    <p class="section-sub">Escríbenos y te respondemos en menos de 24 horas. También puedes encontrarnos en redes sociales.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">Ubicación</div>
+          <div class="contact-detail-value">Oaxaca de Juárez y zonas cercanas<br/>El Tule, Santa Lucía, San Antonio</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-detail-label">Síguenos</div>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Instagram">IG</a>
+            <a href="#" class="social-link" title="Facebook">FB</a>
+            <a href="#" class="social-link" title="TikTok">TT</a>
+            <a href="#" class="social-link" title="WhatsApp">WA</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-detail-label">Horarios disponibles</div>
+          <div class="contact-detail-value">Matutino · Vespertino · Nocturno<br/>Lunes a Viernes + Sábados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-group">
+      <label class="form-label">Nombre completo</label>
+      <input type="text" class="form-input" placeholder="Tu nombre"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp / Teléfono</label>
+      <input type="text" class="form-input" placeholder="+52 951 000 0000"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nivel de experiencia</label>
+      <input type="text" class="form-input" placeholder="Principiante / Intermedio / Avanzado"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">¿Qué quieres lograr?</label>
+      <textarea class="form-textarea" placeholder="Cuéntanos tu objetivo..."></textarea>
+    </div>
+    <button type="button" class="form-submit">Enviar mensaje</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">GAS<span>E</span>AL</div>
+    <div class="footer-slogan">"Sé fuerte cada día"</div>
+  </div>
+  <div class="footer-copy">
+    © 2026 GASEAL S. de R.L. de C.V. · Oaxaca, México
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger children if grid
+        const children = e.target.querySelectorAll('.session-card, .benefit-cell, .team-card, .price-card, .value-item, .stat-cell');
+        children.forEach((child, i) => {
+          child.style.transitionDelay = `${i * 80}ms`;
+          child.style.opacity = '0';
+          child.style.transform = 'translateY(20px)';
+          child.style.transition = 'opacity .5s ease, transform .5s ease';
+          setTimeout(() => {
+            child.style.opacity = '1';
+            child.style.transform = 'none';
+          }, 80 + i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  });
+
+  // Simple form feedback
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = '¡Mensaje enviado! ✓';
+    this.style.background = '#22c55e';
+    setTimeout(() => {
+      this.textContent = 'Enviar mensaje';
+      this.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
